@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carbohydrates - Biomolecules</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            background-attachment: fixed;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        /* Sugar crystal background */
+        .bg-sugar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+            opacity: 0.15;
+        }
+        
+        .crystal {
+            position: absolute;
+            background: white;
+            animation: sparkle 8s infinite;
+        }
+        
+        .crystal:nth-child(1) { width: 20px; height: 20px; left: 15%; top: 10%; clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%); animation-delay: 0s; }
+        .crystal:nth-child(2) { width: 30px; height: 30px; left: 75%; top: 25%; clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%); animation-delay: 2s; }
+        .crystal:nth-child(3) { width: 25px; height: 25px; left: 25%; top: 50%; clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%); animation-delay: 4s; }
+        .crystal:nth-child(4) { width: 35px; height: 35px; left: 65%; top: 70%; clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%); animation-delay: 6s; }
+        
+        @keyframes sparkle {
+            0%, 100% { transform: rotate(0deg) scale(1); opacity: 0.5; }
+            50% { transform: rotate(180deg) scale(1.2); opacity: 1; }
+        }
+        
+        nav {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 15px;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        nav a {
+            color: #f5576c;
+            text-decoration: none;
+            padding: 10px 20px;
+            margin: 5px;
+            display: inline-block;
+            border-radius: 25px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        nav a:hover {
+            background: #f5576c;
+            color: white;
+            transform: translateY(-2px);
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        h1 {
+            color: white;
+            text-align: center;
+            font-size: 42px;
+            margin: 30px 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        h2 {
+            color: #f5576c;
+            font-size: 24px;
+            margin: 20px 0 15px 0;
+            border-bottom: 2px solid #f5576c;
+            padding-bottom: 10px;
+        }
+        
+        h3 {
+            color: #d63384;
+            font-size: 20px;
+            margin: 15px 0;
+        }
+        
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            margin: 20px 0;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+        
+        .animation-box {
+            text-align: center;
+            margin: 20px 0;
+        }
+        
+        .sugar-molecule {
+            width: 100px;
+            height: 100px;
+            margin: 0 auto;
+            position: relative;
+        }
+        
+        .atom {
+            position: absolute;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+        
+        .atom:nth-child(1) { width: 40px; height: 40px; background: #ff6b6b; top: 30px; left: 30px; }
+        .atom:nth-child(2) { width: 30px; height: 30px; background: #4ecdc4; top: 10px; left: 50px; animation-delay: 0.5s; }
+        .atom:nth-child(3) { width: 35px; height: 35px; background: #ffe66d; top: 50px; left: 60px; animation-delay: 1s; }
+        .atom:nth-child(4) { width: 25px; height: 25px; background: #a8e6cf; top: 60px; left: 20px; animation-delay: 1.5s; }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+        
+        th {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 15px;
+            text-align: left;
+        }
+        
+        td {
+            padding: 12px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        tr:hover {
+            background-color: #fff5f5;
+        }
+        
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        ul li {
+            padding: 10px 0;
+            padding-left: 30px;
+            position: relative;
+        }
+        
+        ul li:before {
+            content: "🍬";
+            position: absolute;
+            left: 0;
+        }
+        
+        .video-box {
+            text-align: center;
+            margin: 20px 0;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+        }
+        
+        iframe {
+            width: 100%;
+            max-width: 600px;
+            height: 340px;
+            border-radius: 10px;
+        }
+        
+        .formula-box {
+            background: #fff5f5;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            margin: 15px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 20px;
+            color: #f5576c;
+        }
+        
+        footer {
+            background: rgba(255, 255, 255, 0.95);
+            color: #f5576c;
+            text-align: center;
+            padding: 30px;
+            margin-top: 40px;
+            font-weight: 600;
+        }
+        
+        @media screen and (max-width: 600px) {
+            h1 { font-size: 28px; }
+            nav a { display: block; margin: 5px 0; }
+            iframe { height: 200px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-sugar">
+        <div class="crystal"></div>
+        <div class="crystal"></div>
+        <div class="crystal"></div>
+        <div class="crystal"></div>
+    </div>
+
+    <nav>
+        <a href="index.html">🏠 Home</a>
+        <a href="carbohydrates.html">🍞 Carbohydrates</a>
+        <a href="lipids.html">🧈 Lipids</a>
+        <a href="proteins.html">🥩 Proteins</a>
+        <a href="nucleic.html">🧬 Nucleic Acids</a>
+        <a href="quiz.html">📝 Quiz</a>
+    </nav>
+
+    <div class="container">
+        <h1>🍞 Carbohydrates 🍞</h1>
+        
+        <div class="card">
+            <h2>What Are Carbohydrates?</h2>
+            <p>
+                Carbohydrates are organic compounds composed of carbon (C), hydrogen (H), and oxygen (O) atoms, typically with a hydrogen-oxygen atom ratio of 2:1 (as in water). They are the most abundant biomolecules on Earth and serve as the primary energy source for most living organisms.
+            </p>
+            <div class="formula-box">
+                General Formula: (CH₂O)n
+            </div>
+            <p>
+                In Physical Science, carbohydrates demonstrate important chemical concepts including covalent bonding, isomerism, and hydrolysis reactions. They range from simple sugars (monosaccharides) to complex polymers (polysaccharides).
+            </p>
+        </div>
+
+        <div class="card">
+            <h2>Chemical Structure</h2>
+            <p>
+                Carbohydrates are classified based on the number of sugar units they contain. The basic building blocks are monosaccharides, which can join together through glycosidic bonds to form larger molecules.
+            </p>
+            
+            <div class="animation-box">
+                <div class="sugar-molecule">
+                    <div class="atom"></div>
+                    <div class="atom"></div>
+                    <div class="atom"></div>
+                    <div class="atom"></div>
+                </div>
+                <p><em>Simple animation representing glucose molecule atoms</em></p>
+            </div>
+            
+            <h3>Types of Carbohydrates:</h3>
+            <ul>
+                <li><strong>Monosaccharides:</strong> Single sugar units (glucose, fructose, galactose)</li>
+                <li><strong>Disaccharides:</strong> Two sugar units joined (sucrose, lactose, maltose)</li>
+                <li><strong>Polysaccharides:</strong> Many sugar units (starch, glycogen, cellulose)</li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <h2>Physical & Chemical Properties</h2>
+            <table>
+                <tr>
+                    <th>Property</th>
+                    <th>Description</th>
+                    <th>Example in Science</th>
+                </tr>
+                <tr>
+                    <td>Solubility</td>
+                    <td>Monosaccharides dissolve in water</td>
+                    <td>Sugar in coffee</td>
+                </tr>
+                <tr>
+                    <td>Sweetness</td>
+                    <td>Vary in taste intensity</td>
+                    <td>Fructose is sweetest</td>
+                </tr>
+                <tr>
+                    <td>Reducing Property</td>
+                    <td>Can reduce other compounds</td>
+                    <td>Positive Benedict's test</td>
+                </tr>
+                <tr>
+                    <td>Polymerization</strong></td>
+                    <td>Join to form long chains</td>
+                    <td>Starch formation</td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="card">
+            <h2>Biological Functions</h2>
+            <ul>
+                <li><strong>Energy Production:</strong> Glucose is the primary fuel for cellular respiration, producing ATP</li>
+                <li><strong>Energy Storage:</strong> Starch in plants and glycogen in animals store glucose for later use</li>
+                <li><strong>Structural Support:</strong> Cellulose provides rigidity to plant cell walls</li>
+                <li><strong>Cell Recognition:</strong> Carbohydrate chains on cell surfaces help identify cell types</li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <h2>Examples in Daily Life</h2>
+            <table>
+                <tr>
+                    <th>Carbohydrate</th>
+                    <th>Type</th>
+                    <th>Common Sources</th>
+                </tr>
+                <tr>
+                    <td>Glucose</td>
+                    <td>Monosaccharide</td>
+                    <td>Fruits, honey, blood</td>
+                </tr>
+                <tr>
+                    <td>Sucrose</td>
+                    <td>Disaccharide</td>
+                    <td>Table sugar, cane, beets</td>
+                </tr>
+                <tr>
+                    <td>Starch</td>
+                    <td>Polysaccharide</td>
+                    <td>Rice, potatoes, bread</td>
+                </tr>
+                <tr>
+                    <td>Cellulose</td>
+                    <td>Polysaccharide</td>
+                    <td>Vegetables, whole grains</td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="video-box">
+            <h2>📹 Carbohydrates Video</h2>
+            <iframe 
+                src="https://www.youtube.com/embed/rQyWJIn1HYE" 
+                title="Carbohydrates"
+                allowfullscreen>
+            </iframe>
+            <p style="margin-top: 15px; color: #666;"><em>Video Source: Amoeba Sisters (YouTube)</em></p>
+        </div>
+    </div>
+
+    <footer>
+        <div style="font-size: 18px; margin-bottom: 10px;">👨‍🔬 Created by Philip Herbosa & Ramcy Delgado 👩‍🔬</div>
+        <div>Physical Science - Biomolecules Project 2026</div>
+    </footer>
+
+</body>
+</html>

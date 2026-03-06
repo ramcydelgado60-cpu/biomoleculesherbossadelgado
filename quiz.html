@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Biomolecules Quiz</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        /* Navigation */
+        nav {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            padding: 12px 20px;
+            margin: 5px;
+            display: inline-block;
+            background: rgba(255,255,255,0.2);
+            border-radius: 25px;
+            transition: all 0.3s;
+            backdrop-filter: blur(10px);
+        }
+        
+        nav a:hover {
+            background: rgba(255,255,255,0.4);
+            transform: translateY(-2px);
+        }
+        
+        /* Main Container */
+        .quiz-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        h1 {
+            color: white;
+            text-align: center;
+            font-size: 42px;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .subtitle {
+            color: rgba(255,255,255,0.9);
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 18px;
+        }
+        
+        /* Question Cards */
+        .question-card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            transform: translateY(0);
+            transition: transform 0.3s;
+        }
+        
+        .question-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .question-number {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 40px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+        
+        .question-text {
+            font-size: 20px;
+            color: #333;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+        
+        /* Radio Buttons - Hidden */
+        input[type="radio"] {
+            display: none;
+        }
+        
+        /* Answer Options */
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        
+        .option {
+            padding: 15px 20px;
+            background: #f8f9fa;
+            border: 2px solid #e9ecef;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .option:hover {
+            background: #e9ecef;
+            border-color: #667eea;
+            transform: translateX(5px);
+        }
+        
+        .option::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 4px;
+            background: #667eea;
+            transform: scaleY(0);
+            transition: transform 0.3s;
+        }
+        
+        .option:hover::before {
+            transform: scaleY(1);
+        }
+        
+        /* When radio is checked - show correct/wrong */
+        input[type="radio"]:checked + .option {
+            pointer-events: none;
+        }
+        
+        /* Correct answer styling */
+        .correct input[type="radio"]:checked + .option {
+            background: #d4edda;
+            border-color: #28a745;
+            color: #155724;
+        }
+        
+        .correct input[type="radio"]:checked + .option::after {
+            content: ' ✓ CORRECT';
+            font-weight: bold;
+            margin-left: 10px;
+        }
+        
+        /* Wrong answer styling */
+        .wrong input[type="radio"]:checked + .option {
+            background: #f8d7da;
+            border-color: #dc3545;
+            color: #721c24;
+        }
+        
+        .wrong input[type="radio"]:checked + .option::after {
+            content: ' ✗ WRONG';
+            font-weight: bold;
+            margin-left: 10px;
+        }
+        
+        /* Reveal correct answer when wrong is selected */
+        .wrong input[type="radio"]:checked ~ .correct-answer {
+            display: block;
+            animation: slideDown 0.5s ease;
+        }
+        
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .correct-answer {
+            display: none;
+            margin-top: 15px;
+            padding: 15px;
+            background: #d4edda;
+            border-radius: 10px;
+            border-left: 4px solid #28a745;
+        }
+        
+        .correct-answer strong {
+            color: #155724;
+        }
+        
+        /* Score Section */
+        .score-section {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            margin-top: 30px;
+            text-align: center;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+        
+        .score-title {
+            font-size: 24px;
+            color: #333;
+            margin-bottom: 20px;
+        }
+        
+        /* CSS Counter for Score */
+        .score-display {
+            font-size: 48px;
+            font-weight: bold;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin: 20px 0;
+        }
+        
+        /* Checkboxes for tracking score */
+        .score-tracker {
+            display: none;
+        }
+        
+        /* Progress Bar */
+        .progress-container {
+            background: rgba(255,255,255,0.2);
+            border-radius: 25px;
+            height: 30px;
+            margin: 30px 0;
+            overflow: hidden;
+        }
+        
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            width: 0%;
+            border-radius: 25px;
+            transition: width 0.5s ease;
+        }
+        
+        /* Show progress based on answered questions */
+        #q1-answered:checked ~ .progress-container .progress-bar { width: 16.66%; }
+        #q2-answered:checked ~ .progress-container .progress-bar { width: 33.33%; }
+        #q3-answered:checked ~ .progress-container .progress-bar { width: 50%; }
+        #q4-answered:checked ~ .progress-container .progress-bar { width: 66.66%; }
+        #q5-answered:checked ~ .progress-container .progress-bar { width: 83.33%; }
+        #q6-answered:checked ~ .progress-container .progress-bar { width: 100%; }
+        
+        /* Reset Button */
+        .reset-btn {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 15px 40px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 30px;
+            font-size: 18px;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .reset-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+        }
+        
+        /* Footer */
+        footer {
+            text-align: center;
+            color: rgba(255,255,255,0.8);
+            margin-top: 40px;
+            padding: 20px;
+        }
+        
+        /* Mobile */
+        @media screen and (max-width: 600px) {
+            h1 {
+                font-size: 32px;
+            }
+            
+            .question-card {
+                padding: 20px;
+            }
+            
+            .question-text {
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="carbohydrates.html">Carbohydrates</a>
+        <a href="lipids.html">Lipids</a>
+        <a href="proteins.html">Proteins</a>
+        <a href="nucleic.html">Nucleic Acids</a>
+        <a href="quiz.html">Quiz</a>
+    </nav>
+
+    <div class="quiz-container">
+        <h1>Biomolecules Challenge</h1>
+        <p class="subtitle">Test your knowledge! Select an answer to see if you're right.</p>
+        
+        <!-- Progress Bar -->
+        <div class="progress-container">
+            <div class="progress-bar"></div>
+        </div>
+
+        <!-- Question 1 -->
+        <div class="question-card">
+            <span class="question-number">1</span>
+            <p class="question-text">Which monosaccharide is known as blood sugar?</p>
+            
+            <div class="options wrong">
+                <label>
+                    <input type="radio" name="q1" onclick="document.getElementById('q1-answered').checked = true">
+                    <div class="option">Fructose</div>
+                </label>
+                <label class="correct">
+                    <input type="radio" name="q1" onclick="document.getElementById('q1-answered').checked = true">
+                    <div class="option">Glucose</div>
+                </label>
+                <label>
+                    <input type="radio" name="q1" onclick="document.getElementById('q1-answered').checked = true">
+                    <div class="option">Sucrose</div>
+                </label>
+                <label>
+                    <input type="radio" name="q1" onclick="document.getElementById('q1-answered').checked = true">
+                    <div class="option">Galactose</div>
+                </label>
+                <div class="correct-answer">
+                    <strong>Correct Answer:</strong> Glucose is the primary sugar found in blood. It provides energy to cells and is monitored in diabetes testing.
+                </div>
+            </div>
+        </div>
+
+        <!-- Question 2 -->
+        <div class="question-card">
+            <span class="question-number">2</span>
+            <p class="question-text">Why do lipids store more energy than carbohydrates?</p>
+            
+            <div class="options wrong">
+                <label>
+                    <input type="radio" name="q2" onclick="document.getElementById('q2-answered').checked = true">
+                    <div class="option">They have more oxygen atoms</div>
+                </label>
+                <label class="correct">
+                    <input type="radio" name="q2" onclick="document.getElementById('q2-answered').checked = true">
+                    <div class="option">They have more C-H bonds</div>
+                </label>
+                <label>
+                    <input type="radio" name="q2" onclick="document.getElementById('q2-answered').checked = true">
+                    <div class="option">They are hydrophilic</div>
+                </label>
+                <label>
+                    <input type="radio" name="q2" onclick="document.getElementById('q2-answered').checked = true">
+                    <div class="option">They are polymers</div>
+                </label>
+                <div class="correct-answer">
+                    <strong>Correct Answer:</strong> Lipids have more carbon-hydrogen (C-H) bonds. These bonds store more energy than C-O bonds found in carbohydrates. Lipids store 9 cal/g vs 4 cal/g for carbs.
+                </div>
+            </div>
+        </div>
+
+        <!-- Question 3 -->
+        <div class="question-card">
+            <span class="question-number">3</span>
+            <p class="question-text">How many different amino acids make up proteins?</p>
+            
+            <div class="options wrong">
+                <label>
+                    <input type="radio" name="q3" onclick="document.getElementById('q3-answered').checked = true">
+                    <div class="option">10</div>
+                </label>
+                <label>
+                    <input type="radio" name="q3" onclick="document.getElementById('q3-answered').checked = true">
+                    <div class="option">15</div>
+                </label>
+                <label class="correct">
+                    <input type="radio" name="q3" onclick="document.getElementById('q3-answered').checked = true">
+                    <div class="option">20</div>
+                </label>
+                <label>
+                    <input type="radio" name="q3" onclick="document.getElementById('q3-answered').checked = true">
+                    <div class="option">25</div>
+                </label>
+                <div class="correct-answer">
+                    <strong>Correct Answer:</strong> There are 20 standard amino acids. Each has a unique R-group (side chain) that determines its properties. Humans can make 11, but must eat the other 9.
+                </div>
+            </div>
+        </div>
+
+        <!-- Question 4 -->
+        <div class="question-card">
+            <span class="question-number">4</span>
+            <p class="question-text">Which nitrogenous base is found in RNA but NOT in DNA?</p>
+            
+            <div class="options wrong">
+                <label>
+                    <input type="radio" name="q4" onclick="document.getElementById('q4-answered').checked = true">
+                    <div class="option">Adenine</div>
+                </label>
+                <label>
+                    <input type="radio" name="q4" onclick="document.getElementById('q4-answered').checked = true">
+                    <div class="option">Guanine</div>
+                </label>
+                <label class="correct">
+                    <input type="radio" name="q4" onclick="document.getElementById('q4-answered').checked = true">
+                    <div class="option">Uracil</div>
+                </label>
+                <label>
+                    <input type="radio" name="q4" onclick="document.getElementById('q4-answered').checked = true">
+                    <div class="option">Cytosine</div>
+                </label>
+                <div class="correct-answer">
+                    <strong>Correct Answer:</strong> Uracil (U) is in RNA. DNA uses Thymine (T) instead. Both pair with Adenine. Uracil is less stable, which is okay for RNA's short-term use.
+                </div>
+            </div>
+        </div>
+
+        <!-- Question 5 -->
+        <div class="question-card">
+            <span class="question-number">5</span>
+            <p class="question-text">What is the main function of carbohydrates?</p>
+            
+            <div class="options wrong">
+                <label class="correct">
+                    <input type="radio" name="q5" onclick="document.getElementById('q5-answered').checked = true">
+                    <div class="option">Energy source</div>
+                </label>
+                <label>
+                    <input type="radio" name="q5" onclick="document.getElementById('q5-answered').checked = true">
+                    <div class="option">Long-term storage</div>
+                </label>
+                <label>
+                    <input type="radio" name="q5" onclick="document.getElementById('q5-answered').checked = true">
+                    <div class="option">Genetic information</div>
+                </label>
+                <label>
+                    <input type="radio" name="q5" onclick="document.getElementById('q5-answered').checked = true">
+                    <div class="option">Cell membrane structure</div>
+                </label>
+                <div class="correct-answer">
+                    <strong>Correct Answer:</strong> Carbohydrates are the main energy source. Glucose is broken down in cellular respiration to make ATP, the energy currency of cells.
+                </div>
+            </div>
+        </div>
+
+        <!-- Question 6 -->
+        <div class="question-card">
+            <span class="question-number">6</span>
+            <p class="question-text">What are the three parts of a nucleotide?</p>
+            
+            <div class="options wrong">
+                <label>
+                    <input type="radio" name="q6" onclick="document.getElementById('q6-answered').checked = true">
+                    <div class="option">Sugar, protein, lipid</div>
+                </label>
+                <label class="correct">
+                    <input type="radio" name="q6" onclick="document.getElementById('q6-answered').checked = true">
+                    <div class="option">Phosphate, sugar, base</div>
+                </label>
+                <label>
+                    <input type="radio" name="q6" onclick="document.getElementById('q6-answered').checked = true">
+                    <div class="option">Amino acid, sugar, base</div>
+                </label>
+                <label>
+                    <input type="radio" name="q6" onclick="document.getElementById('q6-answered').checked = true">
+                    <div class="option">Phosphate, protein, lipid</div>
+                </label>
+                <div class="correct-answer">
+                    <strong>Correct Answer:</strong> Nucleotides have: (1) Phosphate group, (2) 5-carbon sugar (deoxyribose or ribose), and (3) Nitrogenous base (A, T, G, C, or U).
+                </div>
+            </div>
+        </div>
+
+        <!-- Hidden checkboxes for progress tracking -->
+        <input type="checkbox" id="q1-answered" class="score-tracker">
+        <input type="checkbox" id="q2-answered" class="score-tracker">
+        <input type="checkbox" id="q3-answered" class="score-tracker">
+        <input type="checkbox" id="q4-answered" class="score-tracker">
+        <input type="checkbox" id="q5-answered" class="score-tracker">
+        <input type="checkbox" id="q6-answered" class="score-tracker">
+
+        <!-- Score Section -->
+        <div class="score-section">
+            <h2 class="score-title">Quiz Complete!</h2>
+            <p>Great job testing your knowledge!</p>
+            <a href="quiz.html" class="reset-btn">Try Again</a>
+        </div>
+    </div>
+
+    <footer>
+        <p>Physical Science - Biomolecules Project 2026</p>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lipids - Biomolecules</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+            background-attachment: fixed;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        /* Oil droplet background */
+        .bg-oil {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+            opacity: 0.2;
+        }
+        
+        .droplet {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.6);
+            border-radius: 50% 50% 50% 5px;
+            transform: rotate(-45deg);
+            animation: float 10s infinite ease-in-out;
+        }
+        
+        .droplet:nth-child(1) { width: 40px; height: 40px; left: 20%; top: 15%; animation-delay: 0s; }
+        .droplet:nth-child(2) { width: 60px; height: 60px; left: 70%; top: 30%; animation-delay: 2s; }
+        .droplet:nth-child(3) { width: 35px; height: 35px; left: 40%; top: 60%; animation-delay: 4s; }
+        .droplet:nth-child(4) { width: 50px; height: 50px; left: 80%; top: 75%; animation-delay: 6s; }
+        .droplet:nth-child(5) { width: 45px; height: 45px; left: 10%; top: 80%; animation-delay: 8s; }
+        
+        @keyframes float {
+            0%, 100% { transform: rotate(-45deg) translateY(0); }
+            50% { transform: rotate(-45deg) translateY(-20px); }
+        }
+        
+        nav {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 15px;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        nav a {
+            color: #fa709a;
+            text-decoration: none;
+            padding: 10px 20px;
+            margin: 5px;
+            display: inline-block;
+            border-radius: 25px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        nav a:hover {
+            background: #fa709a;
+            color: white;
+            transform: translateY(-2px);
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        h1 {
+            color: white;
+            text-align: center;
+            font-size: 42px;
+            margin: 30px 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        h2 {
+            color: #fa709a;
+            font-size: 24px;
+            margin: 20px 0 15px 0;
+            border-bottom: 2px solid #fa709a;
+            padding-bottom: 10px;
+        }
+        
+        h3 {
+            color: #e85d75;
+            font-size: 20px;
+            margin: 15px 0;
+        }
+        
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            margin: 20px 0;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+        
+        .animation-box {
+            text-align: center;
+            margin: 20px 0;
+        }
+        
+        .lipid-layer {
+            width: 200px;
+            height: 100px;
+            margin: 0 auto;
+            position: relative;
+            background: linear-gradient(to bottom, #fee140 0%, #fa709a 100%);
+            border-radius: 50px;
+            animation: wave 3s infinite ease-in-out;
+        }
+        
+        @keyframes wave {
+            0%, 100% { transform: scaleX(1); }
+            50% { transform: scaleX(1.1); }
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+        
+        th {
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+            color: white;
+            padding: 15px;
+            text-align: left;
+        }
+        
+        td {
+            padding: 12px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        tr:hover {
+            background-color: #fff9f0;
+        }
+        
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        ul li {
+            padding: 10px 0;
+            padding-left: 30px;
+            position: relative;
+        }
+        
+        ul li:before {
+            content: "🧈";
+            position: absolute;
+            left: 0;
+        }
+        
+        .video-box {
+            text-align: center;
+            margin: 20px 0;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+        }
+        
+        iframe {
+            width: 100%;
+            max-width: 600px;
+            height: 340px;
+            border-radius: 10px;
+        }
+        
+        .highlight-box {
+            background: #fff9f0;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+            border-left: 4px solid #fee140;
+        }
+        
+        footer {
+            background: rgba(255, 255, 255, 0.95);
+            color: #fa709a;
+            text-align: center;
+            padding: 30px;
+            margin-top: 40px;
+            font-weight: 600;
+        }
+        
+        @media screen and (max-width: 600px) {
+            h1 { font-size: 28px; }
+            nav a { display: block; margin: 5px 0; }
+            iframe { height: 200px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-oil">
+        <div class="droplet"></div>
+        <div class="droplet"></div>
+        <div class="droplet"></div>
+        <div class="droplet"></div>
+        <div class="droplet"></div>
+    </div>
+
+    <nav>
+        <a href="index.html">🏠 Home</a>
+        <a href="carbohydrates.html">🍞 Carbohydrates</a>
+        <a href="lipids.html">🧈 Lipids</a>
+        <a href="proteins.html">🥩 Proteins</a>
+        <a href="nucleic.html">🧬 Nucleic Acids</a>
+        <a href="quiz.html">📝 Quiz</a>
+    </nav>
+
+    <div class="container">
+        <h1>🧈 Lipids 🧈</h1>
+        
+        <div class="card">
+            <h2>What Are Lipids?</h2>
+            <p>
+                Lipids are a diverse group of hydrophobic (water-fearing) organic compounds that are insoluble in water but soluble in nonpolar solvents. Unlike other biomolecules, lipids are NOT polymers and do not have a consistent monomer unit. They are primarily composed of carbon and hydrogen with very little oxygen.
+            </p>
+            <div class="highlight-box">
+                <strong>Key Property:</strong> Lipids are nonpolar molecules, making them hydrophobic. This is why oil and water don't mix!
+            </div>
+            <p>
+                In Physical Science, lipids demonstrate important concepts about polarity, solubility, and energy storage. They have the highest energy content per gram of any biomolecule.
+            </p>
+        </div>
+
+        <div class="card">
+            <h2>Chemical Structure</h2>
+            <p>
+                Most lipids are formed from two types of molecules: glycerol (a three-carbon alcohol) and fatty acids (long hydrocarbon chains with a carboxyl group at one end). The bond between them is called an ester bond.
+            </p>
+            
+            <div class="animation-box">
+                <div class="lipid-layer"></div>
+                <p><em>Animation representing lipid bilayer flexibility</em></p>
+            </div>
+            
+            <h3>Types of Lipids:</h3>
+            <ul>
+                <li><strong>Triglycerides:</strong> Three fatty acids attached to glycerol (fats and oils)</li>
+                <li><strong>Phospholipids:</strong> Two fatty acids and a phosphate group (cell membranes)</li>
+                <li><strong>Steroids:</strong> Four fused carbon rings (cholesterol, hormones)</li>
+                <li><strong>Waxes:</strong> Long-chain fatty acids with long-chain alcohols</li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <h2>Physical & Chemical Properties</h2>
+            <table>
+                <tr>
+                    <th>Property</th>
+                    <th>Description</th>
+                    <th>Scientific Importance</th>
+                </tr>
+                <tr>
+                    <td>Hydrophobicity</td>
+                    <td>Repels water, attracts oil</td>
+                    <td>Forms cell membranes</td>
+                </tr>
+                <tr>
+                    <td>High Energy</td>
+                    <td>9 kcal/gram (vs 4 for carbs)</td>
+                    <td>Efficient energy storage</td>
+                </tr>
+                <tr>
+                    <td>Insulation</td>
+                    <td>Poor heat conductor</td>
+                    <td>Maintains body temperature</td>
+                </tr>
+                <tr>
+                    <td>Cushioning</td>
+                    <td>Soft, protective layer</td>
+                    <td>Protects vital organs</td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="card">
+            <h2>Biological Functions</h2>
+            <ul>
+                <li><strong>Long-term Energy Storage:</strong> Stored in adipose tissue; provides energy during fasting</li>
+                <li><strong>Cell Membrane Structure:</strong> Phospholipid bilayer forms the basic structure of all cell membranes</li>
+                <li><strong>Temperature Regulation:</strong> Blubber in marine mammals; body fat in humans</li>
+                <li><strong>Organ Protection:</strong> Surrounds kidneys, heart, and other organs</li>
+                <li><strong>Hormone Production:</strong> Steroid hormones like testosterone and estrogen</li>
+                <li><strong>Vitamin Absorption:</strong> Fat-soluble vitamins (A, D, E, K) require lipids</li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <h2>Saturated vs Unsaturated</h2>
+            <table>
+                <tr>
+                    <th>Saturated Fats</th>
+                    <th>Unsaturated Fats</th>
+                </tr>
+                <tr>
+                    <td>No double bonds</td>
+                    <td>One or more double bonds</td>
+                </tr>
+                <tr>
+                    <td>Solid at room temp</td>
+                    <td>Liquid at room temp</td>
+                </tr>
+                <tr>
+                    <td>Animal sources</td>
+                    <td>Plant sources</td>
+                </tr>
+                <tr>
+                    <td>Butter, lard</td>
+                    <td>Olive oil, fish oil</td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="video-box">
+            <h2>📹 Lipids Video</h2>
+            <iframe 
+                src="https://www.youtube.com/embed/5BBYBRWzsLA" 
+                title="Lipids"
+                allowfullscreen>
+            </iframe>
+            <p style="margin-top: 15px; color: #666;"><em>Video Source: Amoeba Sisters (YouTube)</em></p>
+        </div>
+    </div>
+
+    <footer>
+        <div style="font-size: 18px; margin-bottom: 10px;">👨‍🔬 Created by Philip Herbosa & Ramcy Delgado 👩‍🔬</div>
+        <div>Physical Science - Biomolecules Project 2026</div>
+    </footer>
+
+</body>
+</html>

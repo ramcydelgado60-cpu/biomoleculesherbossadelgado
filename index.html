@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biomolecules - Home</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background-attachment: fixed;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        /* Floating cells background */
+        .bg-cells {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+            opacity: 0.1;
+        }
+        
+        .cell {
+            position: absolute;
+            border-radius: 50%;
+            background: white;
+            animation: float 15s infinite;
+        }
+        
+        .cell:nth-child(1) { width: 60px; height: 60px; left: 10%; top: 20%; animation-delay: 0s; }
+        .cell:nth-child(2) { width: 40px; height: 40px; left: 80%; top: 40%; animation-delay: 3s; }
+        .cell:nth-child(3) { width: 80px; height: 80px; left: 30%; top: 60%; animation-delay: 6s; }
+        .cell:nth-child(4) { width: 50px; height: 50px; left: 70%; top: 80%; animation-delay: 9s; }
+        .cell:nth-child(5) { width: 35px; height: 35px; left: 50%; top: 30%; animation-delay: 12s; }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-30px) rotate(180deg); }
+        }
+        
+        nav {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 15px;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        nav a {
+            color: #667eea;
+            text-decoration: none;
+            padding: 10px 20px;
+            margin: 5px;
+            display: inline-block;
+            border-radius: 25px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        nav a:hover {
+            background: #667eea;
+            color: white;
+            transform: translateY(-2px);
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        h1 {
+            color: white;
+            text-align: center;
+            font-size: 42px;
+            margin: 30px 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        h2 {
+            color: #667eea;
+            font-size: 24px;
+            margin: 20px 0 15px 0;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 10px;
+        }
+        
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            margin: 20px 0;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+        
+        .intro-text {
+            font-size: 18px;
+            color: #555;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+        
+        th {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+        }
+        
+        td {
+            padding: 12px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        tr:hover {
+            background-color: #f5f5f5;
+        }
+        
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        ul li {
+            padding: 10px 0;
+            padding-left: 30px;
+            position: relative;
+        }
+        
+        ul li:before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: #667eea;
+            font-weight: bold;
+        }
+        
+        .video-box {
+            text-align: center;
+            margin: 20px 0;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+        }
+        
+        iframe {
+            width: 100%;
+            max-width: 600px;
+            height: 340px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 12px 30px;
+            text-decoration: none;
+            border-radius: 25px;
+            margin: 10px;
+            transition: transform 0.3s;
+        }
+        
+        .btn:hover {
+            transform: scale(1.05);
+        }
+        
+        footer {
+            background: rgba(255, 255, 255, 0.95);
+            color: #667eea;
+            text-align: center;
+            padding: 30px;
+            margin-top: 40px;
+            font-weight: 600;
+        }
+        
+        .credits {
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+        
+        @media screen and (max-width: 600px) {
+            h1 { font-size: 28px; }
+            nav a { display: block; margin: 5px 0; }
+            iframe { height: 200px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Background Animation -->
+    <div class="bg-cells">
+        <div class="cell"></div>
+        <div class="cell"></div>
+        <div class="cell"></div>
+        <div class="cell"></div>
+        <div class="cell"></div>
+    </div>
+
+    <nav>
+        <a href="index.html">🏠 Home</a>
+        <a href="carbohydrates.html">🍞 Carbohydrates</a>
+        <a href="lipids.html">🧈 Lipids</a>
+        <a href="proteins.html">🥩 Proteins</a>
+        <a href="nucleic.html">🧬 Nucleic Acids</a>
+        <a href="quiz.html">📝 Quiz</a>
+    </nav>
+
+    <div class="container">
+        <h1>🔬 Biomolecules 🔬</h1>
+        
+        <div class="card">
+            <p class="intro-text">
+                Welcome to our exploration of the building blocks of life! Biomolecules are organic molecules found in living organisms that are essential for life processes.
+            </p>
+        </div>
+
+        <div class="card">
+            <h2>What Are Biomolecules?</h2>
+            <p>
+                Biomolecules, also known as biological molecules, are molecules produced by living organisms. They are the fundamental building blocks of life and are involved in various biological processes including energy production, growth, repair, and reproduction. These molecules are primarily composed of carbon, hydrogen, oxygen, nitrogen, phosphorus, and sulfur.
+            </p>
+            <p style="margin-top: 15px;">
+                In Physical Science, understanding biomolecules helps us comprehend how living systems function at the molecular level. Each type of biomolecule has unique chemical properties that determine its biological role.
+            </p>
+        </div>
+
+        <div class="card">
+            <h2>The Four Major Types</h2>
+            <table>
+                <tr>
+                    <th>Biomolecule</th>
+                    <th>Primary Function</th>
+                    <th>Monomer Unit</th>
+                    <th>Elements</th>
+                </tr>
+                <tr>
+                    <td><strong>Carbohydrates</strong></td>
+                    <td>Energy source & storage</td>
+                    <td>Monosaccharides</td>
+                    <td>C, H, O</td>
+                </tr>
+                <tr>
+                    <td><strong>Lipids</strong></td>
+                    <td>Energy storage & membrane structure</td>
+                    <td>Fatty acids & Glycerol</td>
+                    <td>C, H, O (low O)</td>
+                </tr>
+                <tr>
+                    <td><strong>Proteins</strong></td>
+                    <td>Structure, enzymes, transport</td>
+                    <td>Amino acids</td>
+                    <td>C, H, O, N, S</td>
+                </tr>
+                <tr>
+                    <td><strong>Nucleic Acids</strong></td>
+                    <td>Genetic information storage</td>
+                    <td>Nucleotides</td>
+                    <td>C, H, O, N, P</td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="card">
+            <h2>Why Study Biomolecules in Physical Science?</h2>
+            <ul>
+                <li>Understanding matter and energy flow in living systems</li>
+                <li>Learning chemical bonding and molecular structures</li>
+                <li>Exploring how physical properties affect biological functions</li>
+                <li>Connecting atomic structure to macroscopic life processes</li>
+                <li>Foundation for understanding biochemistry and molecular biology</li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <h2>Quick Navigation</h2>
+            <p style="text-align: center;">
+                <a href="carbohydrates.html" class="btn">Explore Carbohydrates</a>
+                <a href="lipids.html" class="btn">Explore Lipids</a>
+                <a href="proteins.html" class="btn">Explore Proteins</a>
+                <a href="nucleic.html" class="btn">Explore Nucleic Acids</a>
+            </p>
+        </div>
+
+        <div class="video-box">
+            <h2>📹 Introduction to Biomolecules</h2>
+            <iframe 
+                src="https://www.youtube.com/embed/1Dx7LDwINLU" 
+                title="Introduction to Biomolecules"
+                allowfullscreen>
+            </iframe>
+            <p style="margin-top: 15px; color: #666;"><em>Video Source: Amoeba Sisters (YouTube)</em></p>
+        </div>
+    </div>
+
+    <footer>
+        <div class="credits">👨‍🔬 Created by Philip Herbosa & Ramcy Delgado 👩‍🔬</div>
+        <div>Physical Science - Biomolecules Project 2026</div>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proteins - Biomolecules</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            background-attachment: fixed;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        /* Amino acid connection background */
+        .bg-protein {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+            opacity: 0.15;
+        }
+        
+        .connection {
+            position: absolute;
+            width: 4px;
+            height: 40px;
+            background: linear-gradient(to bottom, #4ecdc4, #ff6b6b);
+            animation: rotate 8s infinite linear;
+        }
+        
+        .connection:nth-child(1) { left: 25%; top: 20%; animation-delay: 0s; }
+        .connection:nth-child(2) { left: 60%; top: 40%; animation-delay: 2s; }
+        .connection:nth-child(3) { left: 40%; top: 65%; animation-delay: 4s; }
+        .connection:nth-child(4) { left: 75%; top: 80%; animation-delay: 6s; }
+        
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        nav {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 15px;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        nav a {
+            color: #4ecdc4;
+            text-decoration: none;
+            padding: 10px 20px;
+            margin: 5px;
+            display: inline-block;
+            border-radius: 25px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        nav a:hover {
+            background: #4ecdc4;
+            color: white;
+            transform: translateY(-2px);
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+            font-size: 42px;
+            margin: 30px 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        h2 {
+            color: #4ecdc4;
+            font-size: 24px;
+            margin: 20px 0 15px 0;
+            border-bottom: 2px solid #4ecdc4;
+            padding-bottom: 10px;
+        }
+        
+        h3 {
+            color: #44a3aa;
+            font-size: 20px;
+            margin: 15px 0;
+        }
+        
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            margin: 20px 0;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+        
+        .animation-box {
+            text-align: center;
+            margin: 20px 0;
+        }
+        
+        .amino-chain {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            margin: 20px 0;
+        }
+        
+        .amino-acid {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            animation: bounce 1.5s infinite;
+        }
+        
+        .amino-acid:nth-child(1) { background: #ff6b6b; animation-delay: 0s; }
+        .amino-acid:nth-child(2) { background: #4ecdc4; animation-delay: 0.3s; }
+        .amino-acid:nth-child(3) { background: #ffe66d; color: #333; animation-delay: 0.6s; }
+        .amino-acid:nth-child(4) { background: #a8e6cf; color: #333; animation-delay: 0.9s; }
+        .amino-acid:nth-child(5) { background: #ff8b94; animation-delay: 1.2s; }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+        
+        .link {
+            width: 20px;
+            height: 4px;
+            background: #666;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+        
+        th {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            color: #2c3e50;
+            padding: 15px;
+            text-align: left;
+            font-weight: 700;
+        }
+        
+        td {
+            padding: 12px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        tr:hover {
+            background-color: #f0f9f9;
+        }
+        
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        ul li {
+            padding: 10px 0;
+            padding-left: 30px;
+            position: relative;
+        }
+        
+        ul li:before {
+            content: "🥩";
+            position: absolute;
+            left: 0;
+        }
+        
+        .video-box {
+            text-align: center;
+            margin: 20px 0;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+        }
+        
+        iframe {
+            width: 100%;
+            max-width: 600px;
+            height: 340px;
+            border-radius: 10px;
+        }
+        
+        /* Clickable diagram */
+        .diagram-box {
+            background: #f0f9f9;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 15px 0;
+        }
+        
+        .structure-levels {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .level {
+            width: 120px;
+            padding: 15px;
+            background: white;
+            border-radius: 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 2px solid #4ecdc4;
+        }
+        
+        .level:hover {
+            background: #4ecdc4;
+            color: white;
+            transform: scale(1.05);
+        }
+        
+        .level-number {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .level-info {
+            display: none;
+            position: absolute;
+            background: #333;
+            color: white;
+            padding: 10px;
+            border-radius: 5px;
+            width: 200px;
+            font-size: 12px;
+            z-index: 10;
+        }
+        
+        footer {
+            background: rgba(255, 255, 255, 0.95);
+            color: #4ecdc4;
+            text-align: center;
+            padding: 30px;
+            margin-top: 40px;
+            font-weight: 600;
+        }
+        
+        @media screen and (max-width: 600px) {
+            h1 { font-size: 28px; }
+            nav a { display: block; margin: 5px 0; }
+            .structure-levels { flex-direction: column; align-items: center; }
+            iframe { height: 200px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-protein">
+        <div class="connection"></div>
+        <div class="connection"></div>
+        <div class="connection"></div>
+        <div class="connection"></div>
+    </div>
+
+    <nav>
+        <a href="index.html">🏠 Home</a>
+        <a href="carbohydrates.html">🍞 Carbohydrates</a>
+        <a href="lipids.html">🧈 Lipids</a>
+        <a href="proteins.html">🥩 Proteins</a>
+        <a href="nucleic.html">🧬 Nucleic Acids</a>
+        <a href="quiz.html">📝 Quiz</a>
+    </nav>
+
+    <div class="container">
+        <h1>🥩 Proteins 🥩</h1>
+        
+        <div class="card">
+            <h2>What Are Proteins?</h2>
+            <p>
+                Proteins are large, complex biomolecules composed of amino acid chains. They are essential for virtually every process within living cells. Unlike carbohydrates and lipids, proteins contain nitrogen in addition to carbon, hydrogen, and oxygen. Some also contain sulfur.
+            </p>
+            <p style="margin-top: 15px;">
+                In Physical Science, proteins demonstrate polymerization, where small monomers (amino acids) join to form large polymers with diverse properties. The sequence of amino acids determines the protein's structure and function.
+            </p>
+        </div>
+
+        <div class="card">
+            <h2>Chemical Structure</h2>
+            <p>
+                Proteins are polymers of amino acids. There are 20 different amino acids, each with a central carbon atom bonded to: an amino group (-NH₂), a carboxyl group (-COOH), a hydrogen atom, and a unique side chain (R group).
+            </p>
+            
+            <div class="animation-box">
+                <div class="amino-chain">
+                    <div class="amino-acid">A</div>
+                    <div class="link"></div>
+                    <div class="amino-acid">B</div>
+                    <div class="link"></div>
+                    <div class="amino-acid">C</div>
+                    <div class="link"></div>
+                    <div class="amino-acid">D</div>
+                    <div class="link"></div>
+                    <div class="amino-acid">E</div>
+                </div>
+                <p><em>Animation: Amino acids connected by peptide bonds</em></p>
+            </div>
+            
+            <h3>The 20 Amino Acids:</h3>
+            <p>Grouped by properties: Nonpolar (hydrophobic), Polar uncharged, Positively charged, Negatively charged, and Aromatic.</p>
+        </div>
+
+        <div class="card">
+            <h2>Four Levels of Protein Structure</h2>
+            <div class="diagram-box">
+                <p style="text-align: center; margin-bottom: 15px;"><strong>Hover over each level to learn more:</strong></p>
+                <div class="structure-levels">
+                    <div class="level" onmouseover="this.querySelector('.level-info').style.display='block'" onmouseout="this.querySelector('.level-info').style.display='none'">
+                        <div class="level-number">1°</div>
+                        <div>Primary</div>
+                        <div class="level-info">Linear sequence of amino acids connected by peptide bonds</div>
+                    </div>
+                    <div class="level" onmouseover="this.querySelector('.level-info').style.display='block'" onmouseout="this.querySelector('.level-info').style.display='none'">
+                        <div class="level-number">2°</div>
+                        <div>Secondary</div>
+                        <div class="level-info">Local folding into alpha helices or beta sheets via hydrogen bonds</div>
+                    </div>
+                    <div class="level" onmouseover="this.querySelector('.level-info').style.display='block'" onmouseout="this.querySelector('.level-info').style.display='none'">
+                        <div class="level-number">3°</div>
+                        <div>Tertiary</div>
+                        <div class="level-info">Overall 3D shape from interactions between R groups</div>
+                    </div>
+                    <div class="level" onmouseover="this.querySelector('.level-info').style.display='block'" onmouseout="this.querySelector('.level-info').style.display='none'">
+                        <div class="level-number">4°</div>
+                        <div>Quaternary</div>
+                        <div class="level-info">Multiple protein subunits joined together</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>Biological Functions</h2>
+            <table>
+                <tr>
+                    <th>Function</th>
+                    <th>Example</th>
+                    <th>Description</th>
+                </tr>
+                <tr>
+                    <td>Enzymatic</td>
+                    <td>Amylase, Lipase</td>
+                    <td>Speed up chemical reactions</td>
+                </tr>
+                <tr>
+                    <td>Structural</td>
+                    <td>Collagen, Keratin</td>
+                    <td>Support and shape</td>
+                </tr>
+                <tr>
+                    <td>Transport</td>
+                    <td>Hemoglobin</td>
+                    <td>Carry substances</td>
+                </tr>
+                <tr>
+                    <td>Defense</td>
+                    <td>Antibodies</td>
+                    <td>Immune protection</td>
+                </tr>
+                <tr>
+                    <td>Movement</td>
+                    <td>Actin, Myosin</td>
+                    <td>Muscle contraction</td>
+                </tr>
+                <tr>
+                    <td>Regulation</td>
+                    <td>Insulin</td>
+                    <td>Hormone signaling</td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="card">
+            <h2>Denaturation</h2>
+            <p>
+                Proteins can lose their structure (denature) due to heat, pH changes, or chemicals. This destroys their function. Examples: cooking egg whites (turn from clear to white), curdling milk.
+            </p>
+        </div>
+
+        <div class="video-box">
+            <h2>📹 Proteins Video</h2>
+            <iframe 
+                src="https://www.youtube.com/embed/5BBYBRWzsLA" 
+                title="Proteins"
+                allowfullscreen>
+            </iframe>
+            <p style="margin-top: 15px; color: #666;"><em>Video Source: Amoeba Sisters (YouTube)</em></p>
+        </div>
+    </div>
+
+    <footer>
+        <div style="font-size: 18px; margin-bottom: 10px;">👨‍🔬 Created by Philip Herbosa & Ramcy Delgado 👩‍🔬</div>
+        <div>Physical Science - Biomolecules Project 2026</div>
+    </footer>
+
+</body>
+</html>
